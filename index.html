@@ -3,92 +3,136 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abhinav Films</title>
+<title>Cheap Films 🎬</title>
 
 <style>
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #0f0f0f;
+    font-family: Arial;
+    background: #0a0a0a;
     color: white;
 }
 
 header {
-    background: black;
-    padding: 15px;
     text-align: center;
-    font-size: 24px;
-    font-weight: bold;
+    padding: 15px;
+    font-size: 22px;
     color: red;
 }
 
-.search {
-    text-align: center;
-    margin: 20px;
-}
-
-input {
-    padding: 10px;
-    width: 70%;
-    border-radius: 20px;
-    border: none;
-}
-
-.movies {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
+.container {
     padding: 20px;
 }
 
-.card {
-    background: #1c1c1c;
-    border-radius: 10px;
-    overflow: hidden;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: scale(1.05);
-}
-
-.card img {
+textarea, select, button {
     width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
 }
 
-.card h3 {
-    padding: 10px;
-    font-size: 16px;
+button {
+    background: red;
+    color: white;
+    font-weight: bold;
+}
+
+.card {
+    background: #111;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
 }
 </style>
 </head>
 
 <body>
 
-<header>🎬 Abhinav Films</header>
+<header>🎬 Cheap Films Creator</header>
 
-<div class="search">
-    <input type="text" placeholder="Search movies...">
+<div class="container">
+
+<h2>🎥 Script Generator</h2>
+
+<select id="genre">
+<option>Romantic</option>
+<option>Horror</option>
+<option>Motivational</option>
+<option>Sad Story</option>
+<option>Action</option>
+</select>
+
+<textarea id="idea" placeholder="Enter your idea..."></textarea>
+
+<button onclick="generateScript()">Generate Script</button>
+
+<div class="card" id="scriptOutput"></div>
+
+<h2>💡 Cheap Shooting Ideas</h2>
+<button onclick="ideas()">Get Ideas</button>
+<div class="card" id="ideasOutput"></div>
+
+<h2>🎨 Color Correction (CapCut)</h2>
+<button onclick="cc()">Get CC</button>
+<div class="card" id="ccOutput"></div>
+
 </div>
 
-<div class="movies">
+<script>
+function generateScript() {
+    let genre = document.getElementById("genre").value;
+    let idea = document.getElementById("idea").value;
 
-<div class="card">
-<img src="https://via.placeholder.com/300x400">
-<h3>Your Movie 1</h3>
-</div>
+    let script = `
+Scene 1:
+A ${genre} setup based on "${idea}"
 
-<div class="card">
-<img src="https://via.placeholder.com/300x400">
-<h3>Your Movie 2</h3>
-</div>
+Camera: Close-up shot
+Lighting: Natural window light
 
-<div class="card">
-<img src="https://via.placeholder.com/300x400">
-<h3>Your Movie 3</h3>
-</div>
+Dialogue:
+"I never thought this would happen..."
 
-</div>
+Scene 2:
+Conflict builds up
+
+Camera: Handheld (phone shake for realism)
+
+Ending:
+Emotional twist or impactful message.
+`;
+
+    document.getElementById("scriptOutput").innerText = script;
+}
+
+function ideas() {
+    let list = `
+- Use sunlight from window instead of lights
+- Use mirror for reflection shots
+- Shoot in slow motion (phone setting)
+- Use bedsheet as diffuser
+- Use headphones as mic
+`;
+
+    document.getElementById("ideasOutput").innerText = list;
+}
+
+function cc() {
+    let settings = `
+CapCut CC:
+Exposure: -10
+Contrast: +20
+Saturation: +15
+Sharpen: +30
+Temperature: -5
+Fade: +10
+Vignette: +20
+`;
+
+    document.getElementById("ccOutput").innerText = settings;
+}
+</script>
 
 </body>
 </html>
